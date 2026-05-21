@@ -1,0 +1,121 @@
+{
+  "info": {
+    "_postman_id": "3fd04dc1-391f-4e4e-aacf-6a4e96569fd8",
+    "name": "Subscription API",
+    "description": "Postman collection for INDICO OTT Integration Service backend.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "9203738"
+  },
+  "item": [
+    {
+      "name": "Subscribe",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "var jsonData = pm.response.json();",
+              "pm.environment.set(\"activationToken\", jsonData.activationToken);"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"userId\": \"user-123\",\n  \"msisdn\": \"6281234567890\",\n  \"provider\": \"NETPLAY\",\n  \"plan\": \"PREMIUM_30D\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/subscribe",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "subscribe"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Activate",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"activationToken\": \"{{activationToken}}\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/activate",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "activate"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get Subscription Status",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/subscription-status?activationToken={{activationToken}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "subscription-status"
+          ],
+          "query": [
+            {
+              "key": "activationToken",
+              "value": "{{activationToken}}"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get Providers",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/providers",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "providers"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}
